@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight-void: #050811;
+  --color-midnight-dark: #070B16;
+  --color-midnight-base: #0B132B;
+  --color-midnight-light: #1C2541;
+  --color-midnight-card: #0F1934;
+  --color-deep-indigo: #0A0E1A;
+  
+  --color-bronze-antique: #CD7F32;
+  --color-bronze-dark: #8C5424;
+  --color-bronze-glow: #B38043;
+  --color-bronze-accent: #DAA520;
+  
+  --color-star-gold: #E6C280;
+  --color-star-gold-bright: #F7E4B6;
+  --color-star-gold-pale: #FFF4D9;
+  
+  --color-parchment: #F5EEDB;
+  --color-parchment-dark: #E6DCBF;
+  --color-parchment-border: #D8CCA8;
+  
+  --color-starlight: #E0E6ED;
+  --color-starlight-muted: #A0ABC0;
+  --color-rune-gray: #8D99AE;
+  
+  --color-lumos-cyan: #48CAE4;
+  --color-spectral-blue: #00B4D8;
+  --color-spectral-deep: #0077B6;
+  --color-spectral-navy: #0F1F38;
+
+  --font-cinzel: 'Cinzel', serif;
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-medieval: 'MedievalSharp', cursive;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+/* Custom scrollbar styled with midnight navy & antique bronze */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #070B16;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1C2541, #CD7F32, #1C2541);
+  border-radius: 6px;
+  border: 1px solid rgba(205, 127, 50, 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #CD7F32, #E6C280, #CD7F32);
+}
+
+/* Parchment Card Texture Effect */
+.parchment-card {
+  background: radial-gradient(circle at 20% 30%, #F5EEDB 0%, #EDE2C7 60%, #E3D4B4 100%);
+  color: #1A1713;
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(179, 128, 67, 0.4),
+    inset 0 0 40px rgba(184, 137, 72, 0.15);
+}
+
+/* Dark Common Room Glass Card */
+.glass-ravenclaw {
+  background: rgba(15, 25, 52, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(205, 127, 50, 0.22);
+  box-shadow: 
+    0 8px 32px 0 rgba(7, 11, 22, 0.5),
+    inset 0 1px 1px 0 rgba(230, 194, 128, 0.1);
+}
+
+.glass-ravenclaw:hover {
+  border-color: rgba(205, 127, 50, 0.55);
+  box-shadow: 
+    0 12px 40px 0 rgba(7, 11, 22, 0.7),
+    0 0 20px -3px rgba(72, 202, 228, 0.25),
+    inset 0 1px 2px 0 rgba(230, 194, 128, 0.2);
+}
+
+/* Lumos Glow Button */
+.lumos-btn {
+  background: linear-gradient(135deg, #1C2541 0%, #0F1934 100%);
+  border: 1px solid #CD7F32;
+  box-shadow: 0 0 15px rgba(205, 127, 50, 0.25);
+  transition: all 0.3s ease;
+}
+
+.lumos-btn:hover {
+  border-color: #E6C280;
+  box-shadow: 
+    0 0 25px rgba(230, 194, 128, 0.5),
+    0 0 10px rgba(72, 202, 228, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Astrolabe / Celestial Orbit Animations */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; filter: drop-shadow(0 0 10px rgba(72, 202, 228, 0.3)); }
+  50% { opacity: 0.85; filter: drop-shadow(0 0 22px rgba(72, 202, 228, 0.75)); }
+}
+
+@keyframes quill-draw {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 55s linear infinite;
+}
+
+.animate-float {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3.5s ease-in-out infinite;
+}
+
+/* Diadem Star Shimmer */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #E6C280 0%,
+    #FFF4D9 25%,
+    #48CAE4 50%,
+    #FFF4D9 75%,
+    #E6C280 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
